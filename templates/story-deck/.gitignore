@@ -5,3 +5,5 @@ assets/
 node_modules
 __pycache__/
 deck.pdf
+package.json
+package-lock.json
