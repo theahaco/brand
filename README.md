@@ -68,3 +68,9 @@ The Aha logo must maintain accurate presentation within any application. Incorre
 ![The Aha Company LinkedIn banner](./social/linkedin-banner.png)
 
 The official background photo for LinkedIn profiles: [`social/linkedin-banner.png`](./social/linkedin-banner.png). It is exported at 3168 × 792 px, twice LinkedIn's recommended 1584 × 396 px (4:1), so it stays sharp on high-density screens and uploads without cropping. The left third is kept clear for the profile photo. It is sized for personal profiles only: the LinkedIn company page cover uses a wider format.
+
+# Story Deck
+
+![The pages of the story deck](./readme/story-deck.png)
+
+The template for talks: schools, meetups, conferences, hackathons and team events. Every page has one floor, one green ball and one drawing. [`Aha story deck - EN.pdf`](./templates/Aha%20story%20deck%20-%20EN.pdf) shows the seven guide pages and the twenty-two layouts, and [`templates/story-deck`](./templates/story-deck) holds the source, with instructions to make a deck. For a bank, a regulator, or any deck that people read without a presenter, use the Aha master deck in the same folder.
