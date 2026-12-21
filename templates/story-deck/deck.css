@@ -1,0 +1,78 @@
+/* The look of the Aha story deck. One floor runs through the whole deck and the green ball is its hero.
+   Navy floor under a light sky, pink floor under a night sky. */
+:root{--navy:#1A3B60;--green:#47A019;--tan:#D6BDBE;--pink:#F6E2FF;--lavender:#FBF3FF;--steel:#C5D3E3;--slate:#3C4753;--ink:#14181D;--white:#FFFFFF}
+
+/* The sky: it changes from page to page */
+section{counter-increment:page;background:var(--white);color:var(--navy);font-family:'Space Grotesk',Arial,sans-serif}
+section.lavender{background:var(--lavender)}
+section.pink{background:var(--pink)}
+section.green{background:var(--green);color:var(--white)}
+section.night{background:var(--navy);color:var(--white)}
+
+/* The floor: always in the same place, with a caption and the footer line */
+.floor{position:absolute;left:0;top:840px;width:1920px;height:240px;background:var(--navy);color:var(--white)}
+.night .floor{background:var(--pink);color:var(--navy)}
+.floor.grass{background:var(--green)}
+.event{position:absolute;font-size:24px;line-height:1.2;color:var(--steel)}
+.number{position:absolute;left:1692px;top:143px;width:100px;font-size:24px;line-height:1.2;text-align:right;color:var(--steel)}
+.number::after{content:counter(page)}
+.night .event,.night .number{color:var(--navy)}
+.grass .event,.grass .number{color:var(--ink)}
+
+/* Words. They take the color of their sky, or of the floor. */
+.title{position:absolute;font-weight:700;line-height:1.05;letter-spacing:-0.017em}
+.giant{position:absolute;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.label{position:absolute;font-size:40px;font-weight:600;line-height:1.2}
+.caption{position:absolute;font-size:44px;font-weight:600;line-height:1.2}
+.small{position:absolute;font-size:28px;font-weight:400;line-height:1.3}
+.quote{position:absolute;font-family:'Spectral',Georgia,serif;font-size:52px;font-style:italic;font-weight:400;line-height:1.25}
+.serif{position:absolute;font-family:'Spectral',Georgia,serif;font-size:46px;font-weight:400;line-height:1.28}
+.source{position:absolute;font-size:28px;font-weight:400;line-height:1.35;color:var(--slate)}
+.night .quote,.night .serif{color:var(--pink)}
+.night .source{color:var(--steel)}
+.night .floor .serif{color:var(--navy)}
+.pixel{position:absolute;font-family:'Press Start 2P','Courier New',monospace;font-size:32px;font-weight:400;line-height:1.25;white-space:nowrap}
+.block{position:absolute;box-sizing:border-box;font-weight:600;line-height:1.15;text-align:center;align-content:center}
+
+/* Clicks: hidden, then shown. A .move is on the page from the start and goes to --dx, --dy, --turn. */
+.fragment{opacity:0;transition:opacity 350ms ease-out}
+.fragment.visible{opacity:1}
+.fragment.move{opacity:1;transition:transform 900ms ease-in-out}
+.fragment.move.visible{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--turn,0deg))}
+
+/* How the ball arrives: it falls and bounces with real gravity, so it follows the dots of arrival() in kit.py.
+   The plain rule is always the finished picture, so a PDF shows the end. */
+.ball{position:absolute}
+.drop{animation:drop 950ms both}
+@keyframes drop{0%{transform:translate(0px,-860px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}45.9%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}64.4%{transform:translate(0px,-140px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}82.9%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}91.4%{transform:translate(0px,-30px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}100%{transform:translate(0px,0px)}}
+.enter{position:absolute;animation:enter 1500ms linear both}
+.enter-fall{animation:enter-fall 1500ms both}
+@keyframes enter{from{transform:translate(var(--run),0px)}to{transform:translate(0px,0px)}}
+@keyframes enter-fall{0%{transform:translate(0px,-860px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}28.7%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}47.8%{transform:translate(0px,-380px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}66.9%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}78.1%{transform:translate(0px,-130px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}89.3%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}94.6%{transform:translate(0px,-30px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}100%{transform:translate(0px,0px)}}
+.hop{position:absolute;animation:hop 1000ms linear both}
+.hop-fall{animation:hop-fall 1000ms both}
+@keyframes hop{from{transform:translate(-450px,0px)}to{transform:translate(0px,0px)}}
+@keyframes hop-fall{0%{transform:translate(0px,-392px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}39.5%{transform:translate(0px,0px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}69.7%{transform:translate(0px,-230px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}100%{transform:translate(0px,0px)}}
+.bump{animation:bump 950ms both}
+@keyframes bump{0%{transform:translate(-1110px,0px);animation-timing-function:ease-in}60%{transform:translate(122px,0px);animation-timing-function:ease-out}100%{transform:translate(0px,0px)}}
+
+/* How a thing arrives: it rides in from the left, slides in, jumps like in a video game, or shows late */
+.ride{animation:ride 900ms ease-out both}
+@keyframes ride{from{transform:translate(-460px,0px)}to{transform:translate(0px,0px)}}
+.slide{animation:slide 600ms ease-out 200ms both}
+@keyframes slide{from{transform:translate(-86px,0px);opacity:0}to{transform:translate(0px,0px);opacity:1}}
+.jump{animation:jump 700ms steps(8,end) 250ms both}
+@keyframes jump{from{transform:translate(0px,68px)}to{transform:translate(0px,0px)}}
+.late{animation:late 200ms ease-out 560ms both}
+@keyframes late{from{opacity:0}to{opacity:1}}
+
+/* The staircase: a solid step is real, a dashed one is a hope */
+.step{position:absolute;width:300px;padding:24px 36px;background:var(--navy);color:var(--white)}
+.hope{background:var(--lavender);border:5px dashed var(--navy);border-bottom:none;color:var(--navy)}
+.year{font-family:'Spectral',Georgia,serif;font-size:60px;font-weight:400;line-height:1.05}
+.step-text{font-size:36px;font-weight:500;line-height:1.2;margin-top:4px}
+
+/* Words painted on a container */
+.cargo{position:absolute;display:flex;flex-direction:column}
+.cargo-name{font-weight:700;line-height:1.2}
+.cargo-line{font-size:27px;font-weight:500;line-height:1.3}
