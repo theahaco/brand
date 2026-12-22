@@ -1,0 +1,94 @@
+/* Aha master deck.
+   One color family: Deep Blue, white, Blue 10 %. Green is the dot of what is live, nothing else.
+   One navy area per page holds what to remember. What has equal rank gets the same treatment.
+   Space Grotesk carries titles and information. Spectral carries one sentence per page, and the numbers. */
+
+:root{--navy:#1A3B60;--half:#8D9DB0;--tint:#E8EBEF;--rule:#C9CED6;--green:#47A019;--ink:#14181D;--slate:#3C4753;--grey:#6B7480}
+section{box-sizing:border-box;background:#FFFFFF;color:var(--ink);font-family:'Space Grotesk',Arial,sans-serif;counter-increment:page}
+section.night{background:var(--navy)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--navy)}
+a{color:inherit;text-decoration:none}
+
+/* The band: the same on every page, cover included */
+.band{position:absolute;left:0;top:1004px;width:1920px;height:76px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;background:var(--tint);padding:0 96px}
+.band-mark{width:25px;height:30px;object-fit:contain}
+.band-text{margin:0 0 0 20px;font-size:24px;line-height:32px;color:var(--navy);flex:1}
+.band-name{font-size:24px;line-height:32px;color:var(--navy)}
+.band-page{margin-left:40px;width:44px;text-align:right;font-size:24px;line-height:32px;font-weight:700;color:var(--navy)}
+.band-page::after{content:counter(page)}
+
+/* Boxes: the class says how it is painted, the style says where it stands */
+.a{position:absolute;box-sizing:border-box}
+.mid{display:flex;flex-direction:column;justify-content:center}
+.navy{background:var(--navy)}
+.tint{background:var(--tint)}
+.white{background:#FFFFFF}
+.half{background:var(--half)}
+.rule{background:var(--rule)}
+.pad{padding:0 60px 0 80px}
+.pad20{padding:0 20px}
+
+/* Words */
+.giant{font-size:152px;line-height:158px;letter-spacing:-2.6px}
+.close{font-size:104px;line-height:114px;letter-spacing:-1.4px}
+.state{font-size:84px;line-height:94px;letter-spacing:-1px}
+.title{font-size:64px;line-height:72px;letter-spacing:-.6px}
+.xl{font-size:48px;line-height:58px;letter-spacing:-.4px}
+.h{font-size:36px;line-height:45px}
+.m{font-size:31px;line-height:40px}
+.name{font-size:30px;line-height:40px;letter-spacing:-.3px}
+.say{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:38px;line-height:50px;color:var(--ink)}
+.lead{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:58px;line-height:80px;color:var(--navy)}
+.l{font-size:33px;line-height:45px;color:var(--ink)}
+.t{font-size:28px;line-height:38px;color:var(--ink)}
+.f{font-size:26px;line-height:35px;color:var(--ink)}
+.s{font-size:24px;line-height:32px;color:var(--slate)}
+.n{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:124px;line-height:116px;color:var(--navy)}
+.n2{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:76px;line-height:80px;color:var(--navy)}
+.n3{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:52px;line-height:58px;color:var(--navy)}
+.big{font-family:'Spectral',Georgia,serif;font-weight:400;font-size:480px;line-height:440px;letter-spacing:-10px;color:#FFFFFF}
+.b{font-weight:700}
+.v{color:var(--navy)}
+.g{color:var(--grey)}
+.w{color:#FFFFFF}
+.r{text-align:right}
+.c{text-align:center}
+
+/* A status is a word with its mark: live, in progress, to do, to decide */
+.st{display:flex;flex-direction:row;align-items:center}
+.st p{font-size:28px;line-height:36px;font-weight:700;color:var(--navy)}
+.dot,.ring,.todo,.ask{box-sizing:border-box;width:18px;height:18px;margin-right:14px;border-radius:9px}
+.dot{background:var(--green)}
+.ring{border:4px solid var(--navy)}
+.todo{border:3px solid var(--half)}
+.ask{border-radius:0;background:var(--navy)}
+.on p{color:#FFFFFF}
+.on .ring{border-color:#FFFFFF}
+.on .ask{background:#FFFFFF}
+
+/* A client logo: official file, official colors, on white. The words hold its place. */
+.logo{display:flex;flex-direction:row;align-items:center;justify-content:center;background:#FFFFFF}
+.logo p{font-size:40px;line-height:50px;font-weight:700;letter-spacing:-.4px;text-align:center;color:var(--half)}
+.left{justify-content:flex-start}
+.pic{display:flex;flex-direction:row;align-items:center;justify-content:center;background:var(--rule)}
+.pic p{font-size:28px;line-height:38px;color:var(--ink);text-align:center}
+
+/* Who is who in a diagram: five boxes that also differ in black and white */
+.you,.aha,.chain,.third,.end{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px}
+.you{background:var(--navy);border:3px solid var(--navy)}
+.aha{background:var(--tint);border:3px solid var(--navy)}
+.chain{background:#FFFFFF;border:3px solid var(--navy)}
+.third{background:#FFFFFF;border:3px dashed var(--half)}
+.end{background:#FFFFFF;border:2px solid var(--half)}
+.you p,.aha p,.chain p,.third p,.end p{font-size:27px;line-height:34px;text-align:center;font-weight:700;color:var(--navy)}
+.you p{color:#FFFFFF}
+.you .s,.aha .s,.chain .s,.third .s,.end .s{font-size:24px;line-height:31px;font-weight:400;color:var(--slate)}
+.you .s{color:#FFFFFF}
+
+/* Table */
+table{color:var(--ink);font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;line-height:36px}
+th{color:#FFFFFF;font-weight:700;text-align:left;padding:24px}
+td{padding:24px}
+.head{background:var(--navy)}
+.key{color:var(--navy);font-weight:700}
+.ours{background:var(--tint);color:var(--navy);font-weight:700}
