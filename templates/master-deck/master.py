@@ -227,7 +227,7 @@ deck.page('architecture', L('Architecture', 'Architecture'), *architecture(
      (L('Our platform', 'La plateforme'), [('aha', L('Investor app', 'Application investisseur'), L('In your brand', 'À vos couleurs')), ('aha', L('Netting', 'Compensation'), L('One net order a day', 'Un ordre net par jour')), ('aha', L('Monitoring', 'Supervision'), L('Alerts and reports', 'Alertes et rapports'))]),
      (L('On chain', 'On-chain'), [('chain', L('Fund share contract', 'Contrat de parts'), L('Issue, transfer, freeze', 'Émission, transfert, gel')), ('chain', L('Euro stablecoin', 'Stablecoin euro'), L('Settlement', 'Règlement'))]),
      (L('Third parties', 'Les tiers'), [('third', L('[Custodian]', '[Conservateur]'), L('Signing keys', 'Clés de signature')), ('third', L('[Transfer agent]', '[Teneur de registre]'), L('Official register', 'Registre officiel')), ('third', L('[Depositary]', '[Dépositaire]'), L('Control of the assets', 'Contrôle des actifs'))])]),
-    notes=L('Never draw us as the operator of the client’s production. Detailed diagrams: the aha-diagrammes skill.', 'Ne nous dessinez jamais comme l’exploitant de la production du client. Schémas détaillés : le skill aha-diagrammes.'))
+    notes=L('Never draw us as the operator of the client’s production. Four layers at most: a detailed diagram goes in the appendix, on its own page.', 'Ne nous dessinez jamais comme l’exploitant de la production du client. Quatre couches au plus : un schéma détaillé va en annexe, sur sa propre page.'))
 
 deck.page('sequence', L('How it works', 'Comment ça marche'), *sequence(
     L('One subscription, message by message', 'Une souscription, message par message'),
