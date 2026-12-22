@@ -1,0 +1,9 @@
+project/
+preview/
+node_modules
+__pycache__/
+deck.pdf
+preview.html
+pictures.json
+package.json
+package-lock.json
